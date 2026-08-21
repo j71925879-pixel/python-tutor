@@ -1,0 +1,47 @@
+{
+  "name": "python-growth-workshop",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Python 成长工坊 —— 面向中文零基础用户的交互式 Python 学习环境（第一阶段：第一课完整学习闭环）",
+  "type": "module",
+  "scripts": {
+    "copy:pyodide": "node scripts/copy-pyodide.mjs",
+    "predev": "npm run copy:pyodide",
+    "dev": "vite",
+    "prebuild": "npm run copy:pyodide",
+    "build": "tsc --noEmit && vite build",
+    "build:subpath": "vite build --base=/python-workshop/ --outDir=dist-subpath",
+    "preview": "vite preview",
+    "serve": "node scripts/serve.mjs",
+    "serve:csp": "node -e \"process.env.CSP='1'; import('./scripts/serve.mjs')\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@codemirror/basic-setup": "^0.20.0",
+    "@codemirror/commands": "^6.6.1",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/language": "^6.10.3",
+    "@codemirror/state": "^6.4.1",
+    "@codemirror/view": "^6.34.1",
+    "pyodide": "^0.27.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^4.5.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^3.0.5"
+  }
+}

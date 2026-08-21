@@ -1,0 +1,29 @@
+# 依赖与构建产物
+node_modules/
+dist/
+dist-subpath/
+.npm-cache/
+
+# Pyodide 运行时（npm run copy:pyodide 构建时自动生成，不入库）
+public/pyodide/
+
+# 测试产物
+test-results/
+playwright-report/
+
+# 截图与交付物（可按需重新生成；若想入库，删掉下面两行即可）
+artifacts/
+deliverables/
+
+# 环境变量（当前项目无密钥，作为保险）
+.env
+.env.*
+
+# 日志
+*.log
+npm-debug.log*
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store

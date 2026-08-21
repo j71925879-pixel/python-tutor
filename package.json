@@ -11,6 +11,8 @@
     "prebuild": "npm run copy:pyodide",
     "build": "tsc --noEmit && vite build",
     "build:subpath": "vite build --base=/python-workshop/ --outDir=dist-subpath",
+    "prebuild:pages": "npm run copy:pyodide",
+    "build:pages": "tsc --noEmit && vite build --base=/python-tutor/",
     "preview": "vite preview",
     "serve": "node scripts/serve.mjs",
     "serve:csp": "node -e \"process.env.CSP='1'; import('./scripts/serve.mjs')\"",
